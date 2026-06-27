@@ -13,4 +13,6 @@ public interface VisitRepository extends JpaRepository<Visit, Long> {
             LocalDateTime newEndTime,
             LocalDateTime newStartTime
     );
+
+    List<Visit> findByOwnerName(String ownerName);
 }

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Wszyscy lekarze</title>
+</head>
+<body>
+<h1>Wszyscy lekarze</h1>
+
+<a href="/admin/panel">Powrót do panelu admina</a>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Imię i nazwisko</th>
+        <th>Specjalizacja</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="doctor : ${doctors}">
+        <td th:text="${doctor.id}"></td>
+        <td th:text="${doctor.name}"></td>
+        <td th:text="${doctor.specialization}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

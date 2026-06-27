@@ -46,4 +46,7 @@ public class VisitService {
 
         return visitRepository.save(visit);
     }
+    public List<Visit> getVisitsByOwnerName(String ownerName) {
+        return visitRepository.findByOwnerName(ownerName);
+    }
 }

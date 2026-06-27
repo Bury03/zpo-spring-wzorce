@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Moje wizyty</title>
+</head>
+<body>
+<h1>Moje wizyty</h1>
+
+<p>Użytkownik: <strong th:text="${username}"></strong></p>
+
+<a href="/user/panel">Powrót do panelu</a>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Właściciel</th>
+        <th>Zwierzę</th>
+        <th>Lekarz</th>
+        <th>Start</th>
+        <th>Koniec</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="visit : ${visits}">
+        <td th:text="${visit.id}"></td>
+        <td th:text="${visit.ownerName}"></td>
+        <td th:text="${visit.petName}"></td>
+        <td th:text="${visit.doctor.name}"></td>
+        <td th:text="${visit.startTime}"></td>
+        <td th:text="${visit.endTime}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<p th:if="${#lists.isEmpty(visits)}">Nie masz jeszcze żadnych wizyt.</p>
+
+</body>
+</html>

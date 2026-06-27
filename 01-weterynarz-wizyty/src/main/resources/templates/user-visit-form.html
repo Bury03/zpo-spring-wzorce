@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Umów moją wizytę</title>
+</head>
+<body>
+<h1>Umów moją wizytę</h1>
+
+<p>Zalogowany użytkownik: <strong th:text="${username}"></strong></p>
+
+<p th:if="${error}" th:text="${error}" style="color: red; font-weight: bold;"></p>
+
+<a href="/user/panel">Powrót do panelu użytkownika</a>
+
+<form action="/user/visits" method="post">
+    <div>
+        <label>Imię zwierzęcia:</label>
+        <input type="text" name="petName" required>
+    </div>
+
+    <div>
+        <label>Lekarz:</label>
+        <select name="doctorId" required>
+            <option th:each="doctor : ${doctors}"
+                    th:value="${doctor.id}"
+                    th:text="${doctor.name + ' - ' + doctor.specialization}">
+            </option>
+        </select>
+    </div>
+
+    <div>
+        <label>Początek wizyty:</label>
+        <input type="datetime-local" name="startTime" required>
+    </div>
+
+    <div>
+        <label>Koniec wizyty:</label>
+        <input type="datetime-local" name="endTime" required>
+    </div>
+
+    <button type="submit">Umów wizytę</button>
+</form>
+
+</body>
+</html>

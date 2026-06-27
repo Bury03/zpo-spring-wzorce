@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel użytkownika</title>
+</head>
+<body>
+<h1>Panel użytkownika</h1>
+
+<p>Zalogowany użytkownik: <strong th:text="${username}"></strong></p>
+
+<ul>
+    <li><a href="/user/visits">Moje wizyty</a></li>
+    <li><a href="/user/visits/new">Umów wizytę</a></li>
+    <li><a href="/">Strona główna</a></li>
+</ul>
+
+<form action="/logout" method="post">
+    <button type="submit">Wyloguj</button>
+</form>
+
+</body>
+</html>
