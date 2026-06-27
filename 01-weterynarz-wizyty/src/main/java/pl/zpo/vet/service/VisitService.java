@@ -24,7 +24,7 @@ public class VisitService {
         return visitRepository.findAll();
     }
 
-    public void addVisit(String ownerName, String petName, Long doctorId, LocalDateTime startTime, LocalDateTime endTime) {
+    public Visit addVisit(String ownerName, String petName, Long doctorId, LocalDateTime startTime, LocalDateTime endTime) {
         if (!endTime.isAfter(startTime)) {
             throw new RuntimeException("Koniec wizyty musi być później niż początek wizyty");
         }
@@ -44,6 +44,6 @@ public class VisitService {
 
         Visit visit = new Visit(ownerName, petName, startTime, endTime, doctor);
 
-        visitRepository.save(visit);
+        return visitRepository.save(visit);
     }
 }
