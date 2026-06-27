@@ -1,0 +1,22 @@
+﻿# IntelliJ
+.idea/
+*.iml
+
+# Maven / Java
+target/
+*.class
+
+# H2 database files
+**/data/
+*.mv.db
+*.trace.db
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env

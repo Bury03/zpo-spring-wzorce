@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista lekarzy</title>
+</head>
+<body>
+<h1>Lista lekarzy</h1>
+
+<a href="/">Powrót do strony głównej</a>
+
+<h2>Dodaj lekarza</h2>
+
+<form th:action="@{/doctors}" th:object="${doctor}" method="post">
+    <label>Imię i nazwisko:</label>
+    <input type="text" th:field="*{name}" required>
+
+    <label>Specjalizacja:</label>
+    <input type="text" th:field="*{specialization}" required>
+
+    <button type="submit">Dodaj</button>
+</form>
+
+<h2>Lekarze</h2>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Imię i nazwisko</th>
+        <th>Specjalizacja</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="doctor : ${doctors}">
+        <td th:text="${doctor.id}"></td>
+        <td th:text="${doctor.name}"></td>
+        <td th:text="${doctor.specialization}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
